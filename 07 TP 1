@@ -1,0 +1,124 @@
+# CPEQuickQuest
+import java.util.Random;
+import java.util.Scanner;
+
+public class CPEQuickQuest {
+
+    public static void main(String[] args) {
+
+        Scanner keyboard = new Scanner(System.in);
+        Random random = new Random();
+
+        String playerName, playerAnswer, playAgainChoice;
+
+        String[] questionList = {
+            "What does CPU stand for?",
+            "Which device stores data?",
+            "Which is an input device?",
+            "What does RAM stand for?",
+            "Which is an output device?",
+            "Which is considered the brain of the computer?",
+            "Which one is a programming language?",
+            "How many bits are in 1 byte?",
+            "Which one is an operating system?",
+            "What does USB stand for?"
+        };
+
+        String[] choiceList = {
+            "A. Central Processing Unit\nB. Computer Personal Unit\nC. Central Program Utility",
+            "A. Monitor\nB. Hard Drive\nC. Keyboard",
+            "A. Speaker\nB. Monitor\nC. Mouse",
+            "A. Random Access Memory\nB. Read Active Memory\nC. Rapid Access Module",
+            "A. Keyboard\nB. Mouse\nC. Printer",
+            "A. Monitor\nB. CPU\nC. Mouse",
+            "A. Java\nB. HTTP\nC. USB",
+            "A. 4\nB. 8\nC. 16",
+            "A. Intel\nB. Linux\nC. Python",
+            "A. Universal Serial Bus\nB. United System Base\nC. Universal Software Block"
+        };
+
+        String[] correctAnswers = {"A", "B", "C", "A", "C", "B", "A", "B", "B", "A"};
+
+        int totalQuestions = questionList.length;
+        int goodScoreMinimum = 7;
+        int[] questionOrder = new int[totalQuestions];
+        int score;
+
+        System.out.println("==============================");
+        System.out.println("       CPE QUICK QUEST");
+        System.out.println("==============================");
+
+        System.out.print("Enter your name: ");
+        playerName = keyboard.nextLine();
+
+        System.out.println("\nWelcome, " + playerName + "!");
+        System.out.println("\n       GAME INSTRUCTIONS");
+        System.out.println("1. There are " + totalQuestions + " questions.");
+        System.out.println("2. The questions come in random order every round.");
+        System.out.println("3. Each question has 3 choices.");
+        System.out.println("4. Type A, B, or C to answer.");
+        System.out.println("5. Each correct answer earns 1 point.");
+        System.out.println("6. You can play again after finishing.");
+
+        do {
+            score = 0;
+
+            for (int position = 0; position < totalQuestions; position++) {
+                questionOrder[position] = position;
+            }
+            for (int position = totalQuestions - 1; position > 0; position--) {
+                int randomPosition = random.nextInt(position + 1);
+                int savedNumber = questionOrder[position];
+                questionOrder[position] = questionOrder[randomPosition];
+                questionOrder[randomPosition] = savedNumber;
+            }
+
+            System.out.print("\nPress anything on your keyboard to start the quiz...");
+            keyboard.nextLine();
+
+            System.out.println("\n===== QUIZ STARTED! =====");
+
+            for (int turn = 0; turn < totalQuestions; turn++) {
+                int currentQuestion = questionOrder[turn];
+
+                System.out.println("\nQuestion " + (turn + 1) + ": " + questionList[currentQuestion]);
+                System.out.println(choiceList[currentQuestion]);
+
+                do {
+                    System.out.print("Your Answer: ");
+                    playerAnswer = keyboard.nextLine().trim();
+                } while (!playerAnswer.equalsIgnoreCase("A")
+                        && !playerAnswer.equalsIgnoreCase("B")
+                        && !playerAnswer.equalsIgnoreCase("C"));
+
+                if (playerAnswer.equalsIgnoreCase(correctAnswers[currentQuestion])) {
+                    System.out.println("Correct! +1 point");
+                    score++;
+                } else {
+                    System.out.println("Wrong! Correct answer: " + correctAnswers[currentQuestion]);
+                }
+            }
+
+            System.out.println("\n===== QUIZ FINISHED! =====");
+            System.out.println("Player: " + playerName);
+            System.out.println("Final Score: " + score + "/" + totalQuestions);
+
+            if (score == totalQuestions) {
+                System.out.println("Excellent! Perfect Score!");
+            } else if (score >= goodScoreMinimum) {
+                System.out.println("Good Job!");
+            } else {
+                System.out.println("Keep Practicing!");
+            }
+
+            System.out.print("\nDo you want to play again? (Yes or No): ");
+            playAgainChoice = keyboard.nextLine().trim();
+
+        } while (playAgainChoice.equalsIgnoreCase("Yes"));
+
+        System.out.println("\nThank you for playing, " + playerName + "!");
+        System.out.println("======= GAME OVER =======");
+
+        keyboard.close();
+    }
+}
